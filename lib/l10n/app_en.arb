@@ -1,0 +1,193 @@
+{
+  "@@locale": "en",
+  "appTitle": "Flow POS Manager",
+  "tabHome": "Home",
+  "tabTransactions": "Transactions",
+  "tabAccounts": "Assets & Accounts",
+  "tabReports": "Reports",
+  "tabSettings": "Settings",
+  "todayOverview": "Today Overview",
+  "liveAccounts": "Live Assets & Accounts",
+  "recentTransactions": "Recent Transactions",
+  "quickActions": "Quick Actions",
+  "newTransaction": "New Transaction",
+  "dailyClosing": "Daily Closing",
+  "addAccount": "Add Machine / Asset",
+  "typeVodafoneWithdrawal": "Cash Withdrawal",
+  "typeVodafoneTransfer": "Cash Transfer",
+  "cashWithdrawalByProvider": "{provider} Cash Withdrawal",
+  "@cashWithdrawalByProvider": {
+    "placeholders": {
+      "provider": {"type": "String"}
+    }
+  },
+  "cashTransferByProvider": "{provider} Cash Transfer",
+  "@cashTransferByProvider": {
+    "placeholders": {
+      "provider": {"type": "String"}
+    }
+  },
+  "typeFawryBill": "Bill Payment",
+  "billPaymentByMachine": "{machine} Bill Payment",
+  "@billPaymentByMachine": {
+    "placeholders": {
+      "machine": {"type": "String"}
+    }
+  },
+  "typeSaleCash": "Cash Sale",
+  "typeExpense": "Operational Expense",
+  "typeEmployeeAdvance": "Employee Advance",
+  "accountCashDrawer": "Main Cash Drawer",
+  "accountCashWallet": "Electronic Wallet",
+  "accountFawryMachine": "POS Machine",
+  "accountOther": "Other Asset / Account",
+  "categoryRent": "Shop Rent",
+  "categoryElectricity": "Electricity & Utilities",
+  "categoryBuffet": "Buffet & Supplies",
+  "categoryMaintenance": "Maintenance",
+  "categoryOther": "Other Expenses",
+  "quickAddNewMachine": "+ Add New Machine / Asset",
+  "machineName": "Machine / Asset Name",
+  "machineType": "Asset Type / Category",
+  "provider": "Provider",
+  "openingBalance": "Opening Balance (EGP)",
+  "currentBalance": "Current Balance",
+  "saveMachine": "Save Asset",
+  "operationType": "Operation Type",
+  "sourceAccount": "Source Machine / Wallet",
+  "destinationAccount": "Destination Account / Drawer",
+  "grossAmount": "Gross Amount (EGP)",
+  "commissionAmount": "Commission (EGP)",
+  "netAmount": "Net Amount (EGP)",
+  "customerName": "Customer Name (Optional)",
+  "customerPhone": "Customer Phone (Optional)",
+  "referenceNumber": "Reference / Receipt No.",
+  "expenseCategory": "Expense Category",
+  "employeeName": "Employee Name",
+  "notes": "Notes",
+  "submitTransaction": "Submit Transaction",
+  "quickPresets": "Quick Amount Presets",
+  "cancel": "Cancel",
+  "save": "Save",
+  "confirm": "Confirm",
+  "retry": "Retry",
+  "filter": "Filter",
+  "all": "All",
+  "appLanguage": "App Language",
+  "arabic": "العربية",
+  "english": "English",
+  "cancelTransaction": "Cancel Transaction",
+  "cancelReason": "Reason for cancellation",
+  "noTransactions": "No transactions recorded",
+  "noAccounts": "No machines or accounts added",
+  "requiredField": "This field is required",
+
+  "welcomeBack": "Welcome Back",
+  "signInSubtitle": "Sign in to manage your mobile shop POS & accounts",
+  "username": "Username",
+  "password": "Password",
+  "signIn": "Sign In",
+  "registerStorePrompt": "Want to register a new store? ",
+  "registerAsManager": "Register as Manager",
+  "invalidCredentials": "Invalid username or password",
+  "connectionResetError": "Could not connect to main server. Please try again.",
+
+  "financialReportsTitle": "Financial Reports & Analytics",
+  "loadingReports": "Loading financial reports...",
+  "reportPeriod": "Report period",
+  "selectReportPeriod": "Choose dates",
+  "reportDateRange": "From {start} to {end}",
+  "@reportDateRange": {
+    "placeholders": {
+      "start": {"type": "String"},
+      "end": {"type": "String"}
+    }
+  },
+  "periodSummary": "Selected period summary",
+  "reportTotalTransactions": "Total transactions",
+  "reportTotalDays": "Days in period",
+  "dailyBreakdown": "Daily breakdown",
+  "totalEmployeeAdvances": "Employee advances",
+  "noDailyBreakdown": "No daily data for this period",
+  "noDailyBreakdownMessage": "Try selecting a different date range.",
+  "noChannelTransactionsForPeriod": "No channel transactions in the selected period.",
+  "grossVolume": "Gross Volume",
+  "commissions": "Commissions",
+  "expenses": "Expenses",
+  "netProfit": "Net Profit",
+  "channelStatistics": "Channel Statistics",
+  "noChannelTransactions": "No Channel Transactions",
+  "noChannelTransactionsMsg": "No store channel transactions recorded for today.",
+  "transactionsCount": "Transactions",
+  "gross": "Gross",
+  "commission": "Commission",
+  "netProfitTrend": "Net Profit Trend",
+  "netProfitTrendSubtitle": "Daily net profit breakdown from backend summary",
+  "noBreakdownData": "No Breakdown Points",
+  "noBreakdownDataMsg": "No daily profit trend data available for this period.",
+
+  "dailyRegisterClosing": "Daily Register Closing",
+  "loadingShiftClosing": "Loading shift closing preview & history...",
+  "confirmShiftClosing": "Confirm Shift Closing",
+  "confirmShiftClosingBody": "System Expected Cash: {expected}\nActual Cash Counted: {actual}\nVariance/Discrepancy: {variance}\n\nFinalize register closing?",
+  "@confirmShiftClosingBody": {
+    "placeholders": {
+      "expected": {"type": "String"},
+      "actual": {"type": "String"},
+      "variance": {"type": "String"}
+    }
+  },
+  "shiftClosingSuccess": "Shift closing submitted successfully!",
+  "dailyExpectedCash": "Daily Expected Cash",
+  "accountsMovementSummary": "Accounts Movement Summary",
+  "accountMovementDetails": "Opening: {opening} • In: +{cashIn} • Out: -{cashOut}",
+  "@accountMovementDetails": {
+    "placeholders": {
+      "opening": {"type": "String"},
+      "cashIn": {"type": "String"},
+      "cashOut": {"type": "String"}
+    }
+  },
+  "expected": "Expected",
+  "physicalCashCount": "Physical Cash Count & Reconciliation",
+  "actualCashCounted": "Actual Physical Cash Counted (EGP)",
+  "closingNotes": "Closing Notes / Shift Comments",
+  "closingNotesHint": "Optional notes regarding shift variance or handover",
+  "varianceDiscrepancy": "Variance / Discrepancy:",
+  "submitRegisterClosing": "Submit Register Closing",
+  "shiftClosingHistory": "Shift Closing History",
+  "noShiftHistory": "No previous shift closings recorded yet.",
+  "shiftHistoryDetails": "Closed by {closedBy} • Expected: {expected} • Actual: {actual}",
+  "@shiftHistoryDetails": {
+    "placeholders": {
+      "closedBy": {"type": "String"},
+      "expected": {"type": "String"},
+      "actual": {"type": "String"}
+    }
+  },
+
+  "loadingDashboard": "Loading live shop dashboard...",
+  "cashDrawerLiveBalance": "Cash Drawer Live Balance",
+  "todayGross": "Today Gross",
+  "viewAll": "View All",
+  "noRecentTransactions": "No recent transactions recorded today.",
+
+  "transactionHistory": "Transaction History",
+  "loadingTransactionHistory": "Loading transaction history...",
+  "noTransactionsTitle": "No Transactions",
+  "noTransactionsMsg": "Start recording daily sales, expenses, and supplier payouts.",
+  "newEntry": "New Entry",
+  "transactionDetails": "Transaction Details",
+  "targetAccount": "Target Account",
+  "treasuryImpact": "Treasury Impact",
+  "incomeSale": "INCOME / SALE",
+
+  "accountType": "Account Type",
+  "currentLiveBalance": "Current Live Balance",
+  "activeStatus": "Active",
+  "inactiveStatus": "Inactive",
+  "typeLabel": "Type",
+  "providerLabel": "Provider",
+  "addShopAccount": "Add New Shop Account",
+  "accountNameHint": "e.g. Main Cash Drawer, VF Wallet 010..."
+}

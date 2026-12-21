@@ -1,0 +1,193 @@
+{
+  "@@locale": "ar",
+  "appTitle": "مدير محل المحاسبة",
+  "tabHome": "الرئيسية",
+  "tabTransactions": "المعاملات",
+  "tabAccounts": "الأجهزة والحسابات",
+  "tabReports": "التقارير",
+  "tabSettings": "الإعدادات",
+  "todayOverview": "نظرة عامة اليوم",
+  "liveAccounts": "الأرصدة والأجهزة الحالية",
+  "recentTransactions": "أحدث المعاملات",
+  "quickActions": "إجراءات سريعة",
+  "newTransaction": "إجراء معاملة جديدة",
+  "dailyClosing": "تقفيل اليومية",
+  "addAccount": "إضافة ماكينة / حساب جديد",
+  "typeVodafoneWithdrawal": "سحب كاش",
+  "typeVodafoneTransfer": "تحويل كاش",
+  "cashWithdrawalByProvider": "سحب {provider} كاش",
+  "@cashWithdrawalByProvider": {
+    "placeholders": {
+      "provider": {"type": "String"}
+    }
+  },
+  "cashTransferByProvider": "تحويل {provider} كاش",
+  "@cashTransferByProvider": {
+    "placeholders": {
+      "provider": {"type": "String"}
+    }
+  },
+  "typeFawryBill": "دفع فاتورة",
+  "billPaymentByMachine": "دفع فاتورة {machine}",
+  "@billPaymentByMachine": {
+    "placeholders": {
+      "machine": {"type": "String"}
+    }
+  },
+  "typeSaleCash": "مبيعات نقدية",
+  "typeExpense": "مصروفات تشغيلية",
+  "typeEmployeeAdvance": "سلفة موظف",
+  "accountCashDrawer": "درج النقدية الرئيسي",
+  "accountCashWallet": "محفظة إلكترونية",
+  "accountFawryMachine": "ماكينة دفع إلكتروني",
+  "accountOther": "حساب / جهاز آخر",
+  "categoryRent": "إيجار المحل",
+  "categoryElectricity": "كهرباء ومرافق",
+  "categoryBuffet": "بوفيه وضيافة",
+  "categoryMaintenance": "صيانة وتجهيزات",
+  "categoryOther": "مصروفات أخرى",
+  "quickAddNewMachine": "+ إضافة ماكينة / حساب جديد",
+  "machineName": "اسم الماكينة / الجهاز / المحفظة",
+  "machineType": "نوع الجهاز / الحساب",
+  "provider": "مزود الخدمة",
+  "openingBalance": "الرصيد الافتتاحي (ج.م)",
+  "currentBalance": "الرصيد الحالي",
+  "saveMachine": "حفظ الماكينة",
+  "operationType": "نوع العملية",
+  "sourceAccount": "الماكينة / المحفظة المصدر",
+  "destinationAccount": "الحساب / الدرج المستلم",
+  "grossAmount": "المبلغ الإجمالي (ج.م)",
+  "commissionAmount": "العمولة (ج.م)",
+  "netAmount": "المبلغ الصافي (ج.م)",
+  "customerName": "اسم العميل (اختياري)",
+  "customerPhone": "رقم هاتف العميل (اختياري)",
+  "referenceNumber": "رقم العملية / المرجعي",
+  "expenseCategory": "تصنيف المصروفات",
+  "employeeName": "اسم الموظف",
+  "notes": "ملاحظات",
+  "submitTransaction": "تسجيل المعاملة",
+  "quickPresets": "اختصارات مبالغ سريعة",
+  "cancel": "إلغاء",
+  "save": "حفظ",
+  "confirm": "تأكيد",
+  "retry": "إعادة المحاولة",
+  "filter": "تصفية",
+  "all": "الكل",
+  "appLanguage": "لغة التطبيق",
+  "arabic": "العربية",
+  "english": "English",
+  "cancelTransaction": "إلغاء المعاملة",
+  "cancelReason": "سبب الإلغاء",
+  "noTransactions": "لا توجد معاملات مسجلة",
+  "noAccounts": "لا توجد أجهزة أو حسابات مضافة",
+  "requiredField": "هذا الحقل مطلوب",
+
+  "welcomeBack": "مرحباً بك مجدداً",
+  "signInSubtitle": "سجل الدخول لإدارة نقاط البيع وحسابات المحل",
+  "username": "اسم المستخدم",
+  "password": "كلمة المرور",
+  "signIn": "تسجيل الدخول",
+  "registerStorePrompt": "تريد تسجيل محل جديد؟ ",
+  "registerAsManager": "تسجيل كمدير محل",
+  "invalidCredentials": "اسم المستخدم أو كلمة المرور غير صحيحة",
+  "connectionResetError": "تعذر الاتصال بالخادم الرئيسي، يرجى المحاولة لاحقاً.",
+
+  "financialReportsTitle": "التقارير المالية والتحليلات",
+  "loadingReports": "جاري تحميل التقارير المالية...",
+  "reportPeriod": "فترة التقرير",
+  "selectReportPeriod": "اختيار الفترة",
+  "reportDateRange": "من {start} إلى {end}",
+  "@reportDateRange": {
+    "placeholders": {
+      "start": {"type": "String"},
+      "end": {"type": "String"}
+    }
+  },
+  "periodSummary": "ملخص الفترة المحددة",
+  "reportTotalTransactions": "إجمالي العمليات",
+  "reportTotalDays": "عدد الأيام",
+  "dailyBreakdown": "تفاصيل كل يوم",
+  "totalEmployeeAdvances": "سلف الموظفين",
+  "noDailyBreakdown": "لا توجد بيانات يومية للفترة المحددة",
+  "noDailyBreakdownMessage": "جرّب اختيار فترة زمنية أخرى.",
+  "noChannelTransactionsForPeriod": "لا توجد عمليات قنوات خلال الفترة المحددة.",
+  "grossVolume": "حجم المبيعات الإجمالي",
+  "commissions": "إجمالي العمولات",
+  "expenses": "المصروفات التشغيلية",
+  "netProfit": "صافي الأرباح",
+  "channelStatistics": "إحصائيات القنوات والماكينات",
+  "noChannelTransactions": "لا توجد عمليات للقنوات",
+  "noChannelTransactionsMsg": "لم يتم تسجيل أي عمليات لقنوات المحل اليوم",
+  "transactionsCount": "عدد المعاملات",
+  "gross": "الإجمالي",
+  "commission": "العمولة",
+  "netProfitTrend": "اتجاه صافي الأرباح",
+  "netProfitTrendSubtitle": "تحليل صافي الأرباح اليومية من الملخص المالي",
+  "noBreakdownData": "لا توجد نقاط تحليل",
+  "noBreakdownDataMsg": "لا تتوفر بيانات لاتجاه الأرباح لهذه الفترة",
+
+  "dailyRegisterClosing": "تقفيل اليومية والدرج",
+  "loadingShiftClosing": "جاري تحميل معاينة وتاريخ تقفيل الشيفت...",
+  "confirmShiftClosing": "تأكيد تقفيل الشيفت",
+  "confirmShiftClosingBody": "النقدية المتوقعة بالنظام: {expected}\nالمبلغ الفعلي بالدرج: {actual}\nالفارق / العجز: {variance}\n\nهل تريد تأكيد إغلاق تقفيل الشيفت النهائي؟",
+  "@confirmShiftClosingBody": {
+    "placeholders": {
+      "expected": {"type": "String"},
+      "actual": {"type": "String"},
+      "variance": {"type": "String"}
+    }
+  },
+  "shiftClosingSuccess": "تم تسليم تقفيل الشيفت بنجاح!",
+  "dailyExpectedCash": "النقدية المتوقعة اليوم بالدرج",
+  "accountsMovementSummary": "ملخص حركة الحسابات والماكينات",
+  "accountMovementDetails": "افتتاحي: {opening} • وارد: +{cashIn} • منصرف: -{cashOut}",
+  "@accountMovementDetails": {
+    "placeholders": {
+      "opening": {"type": "String"},
+      "cashIn": {"type": "String"},
+      "cashOut": {"type": "String"}
+    }
+  },
+  "expected": "المتوقع",
+  "physicalCashCount": "الجرد الفعلي ومطابقة الدرج",
+  "actualCashCounted": "المبلغ الفعلي الموجود بالدرج (ج.م)",
+  "closingNotes": "ملاحظات التقفيل / الشيفت",
+  "closingNotesHint": "ملاحظات اختيارية حول الفروق أو تسليم الشيفت",
+  "varianceDiscrepancy": "الفارق / العجز في الدرج:",
+  "submitRegisterClosing": "تسليم وتقفيل الشيفت",
+  "shiftClosingHistory": "سجل تقفيلات الشيفت السابقة",
+  "noShiftHistory": "لم يتم تسجيل أي تقفيلات شيفت سابقاً",
+  "shiftHistoryDetails": "تم التقفيل بواسطة {closedBy} • المتوقع: {expected} • الفعلي: {actual}",
+  "@shiftHistoryDetails": {
+    "placeholders": {
+      "closedBy": {"type": "String"},
+      "expected": {"type": "String"},
+      "actual": {"type": "String"}
+    }
+  },
+
+  "loadingDashboard": "جاري تحميل لوحة التحكم...",
+  "cashDrawerLiveBalance": "الرصيد الفعلي بالدرج الرئيسي",
+  "todayGross": "إجمالي اليوم",
+  "viewAll": "عرض الكل",
+  "noRecentTransactions": "لا توجد معاملات مسجلة اليوم",
+
+  "transactionHistory": "سجل المعاملات",
+  "loadingTransactionHistory": "جاري تحميل سجل المعاملات...",
+  "noTransactionsTitle": "لا توجد معاملات",
+  "noTransactionsMsg": "ابدأ بتسجيل المبيعات اليومية والمصروفات",
+  "newEntry": "معاملة جديدة",
+  "transactionDetails": "تفاصيل المعاملة",
+  "targetAccount": "الحساب المستهدف",
+  "treasuryImpact": "التأثير على الخزينة",
+  "incomeSale": "إيراد / مبيعات",
+
+  "accountType": "نوع الحساب",
+  "currentLiveBalance": "الرصيد الفعلي الحالي",
+  "activeStatus": "نشط",
+  "inactiveStatus": "غير نشط",
+  "typeLabel": "النوع",
+  "providerLabel": "المزود",
+  "addShopAccount": "إضافة حساب / ماكينة جديدة",
+  "accountNameHint": "مثال: درج النقدية الرئيسي، محفظة فودافون 010..."
+}
