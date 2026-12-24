@@ -441,9 +441,15 @@ class _TransactionsApiService implements TransactionsApiService {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<dynamic> getTransactions() async {
+  Future<dynamic> getTransactions({
+    int pageNumber = 1,
+    int pageSize = 50,
+  }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'pageNumber': pageNumber,
+      r'pageSize': pageSize,
+    };
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<dynamic>(

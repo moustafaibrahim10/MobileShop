@@ -23,7 +23,7 @@ class DashboardCubit extends Cubit<DashboardState> {
     }
     try {
       final accountsFuture = getAccounts();
-      final transactionsFuture = getTransactions();
+      final transactionsFuture = getTransactions(pageSize: 5);
 
       DailyReportModel dailyReport;
       try {
@@ -53,7 +53,7 @@ class DashboardCubit extends Cubit<DashboardState> {
       emit(DashboardLoaded(
         accounts: accounts,
         dailyReport: dailyReport,
-        recentTransactions: transactions.take(5).toList(),
+        recentTransactions: transactions.transactions,
       ));
     } catch (e) {
       if (!isSilent) {

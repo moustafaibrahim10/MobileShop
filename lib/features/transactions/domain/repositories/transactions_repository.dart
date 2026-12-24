@@ -1,8 +1,12 @@
 import '../entities/shop_transaction.dart';
+import '../entities/transactions_page.dart';
 import '../entities/transaction_type.dart';
 
 abstract class TransactionsRepository {
-  Future<List<ShopTransaction>> getTransactions();
+  Future<TransactionsPage> getTransactions({
+    required int pageNumber,
+    required int pageSize,
+  });
   Future<ShopTransaction> getTransactionById(String transactionId);
   Future<ShopTransaction> createTransaction({
     required TransactionType type,

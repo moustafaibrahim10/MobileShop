@@ -14,11 +14,40 @@ class TransactionsLoading extends TransactionsState {}
 
 class TransactionsLoaded extends TransactionsState {
   final List<ShopTransaction> transactions;
+  final bool hasMore;
+  final bool isLoadingMore;
+  final String? loadMoreError;
 
-  const TransactionsLoaded(this.transactions);
+  const TransactionsLoaded(
+    this.transactions, {
+    this.hasMore = false,
+    this.isLoadingMore = false,
+    this.loadMoreError,
+  });
+
+  TransactionsLoaded copyWith({
+    bool? hasMore,
+    bool? isLoadingMore,
+    String? loadMoreError,
+    bool clearLoadMoreError = false,
+  }) {
+    return TransactionsLoaded(
+      transactions,
+      hasMore: hasMore ?? this.hasMore,
+      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+      loadMoreError: clearLoadMoreError
+          ? null
+          : loadMoreError ?? this.loadMoreError,
+    );
+  }
 
   @override
-  List<Object?> get props => [transactions];
+  List<Object?> get props => [
+        transactions,
+        hasMore,
+        isLoadingMore,
+        loadMoreError,
+      ];
 }
 
 class TransactionsEmpty extends TransactionsState {}

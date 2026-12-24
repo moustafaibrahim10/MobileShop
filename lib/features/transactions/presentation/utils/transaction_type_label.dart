@@ -98,17 +98,20 @@ Account? _assetAccountForTransaction(
 }
 
 String? _billPaymentMachineFromSources(List<String?> sources) {
+  String? firstAvailable;
   for (final source in sources) {
-    final normalized = source?.trim().toLowerCase() ?? '';
-    if (normalized.isEmpty) continue;
+    final machine = source?.trim();
+    if (machine == null || machine.isEmpty) continue;
+    final normalized = machine.toLowerCase();
+    firstAvailable ??= machine;
     if (normalized.contains('fawry') || normalized.contains('فوري')) {
-      return 'fawry';
+      return machine;
     }
     if (normalized.contains('aman') || normalized.contains('أمان')) {
-      return 'aman';
+      return machine;
     }
   }
-  return null;
+  return firstAvailable;
 }
 
 _WalletProvider? _providerFromSources(List<String?> sources) {

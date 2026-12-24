@@ -102,7 +102,10 @@ abstract class TransactionsApiService {
   factory TransactionsApiService(Dio dio, {String baseUrl}) = _TransactionsApiService;
 
   @GET(ApiConstants.transactions)
-  Future<dynamic> getTransactions();
+  Future<dynamic> getTransactions({
+    @Query('pageNumber') int pageNumber = 1,
+    @Query('pageSize') int pageSize = 50,
+  });
 
   @GET('${ApiConstants.transactions}/{transactionId}')
   Future<TransactionModel> getTransactionById(

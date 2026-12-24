@@ -12,12 +12,15 @@ import '../../domain/repositories/transactions_repository.dart';
 import 'transactions_state.dart';
 
 class TransactionsCubit extends Cubit<TransactionsState> {
+  static const int _pageSize = 50;
+
   final GetTransactions getTransactions;
   final GetTransactionDetails getTransactionDetails;
   final CreateTransaction createTransaction;
   final CreateFawryCashOut? createFawryCashOut;
   final CancelTransaction cancelTransaction;
   final TransactionsRepository repository;
+  int _currentPage = 0;
 
   TransactionsCubit({
     required this.getTransactions,
@@ -33,17 +36,57 @@ class TransactionsCubit extends Cubit<TransactionsState> {
       emit(TransactionsLoading());
     }
     try {
-      final transactions = await getTransactions();
-      if (transactions.isEmpty) {
+      final page = await getTransactions(pageNumber: 1, pageSize: _pageSize);
+      _currentPage = 1;
+      if (page.transactions.isEmpty) {
         emit(TransactionsEmpty());
       } else {
-        emit(TransactionsLoaded(transactions));
+        emit(TransactionsLoaded(
+          page.transactions,
+          hasMore: page.hasMore,
+        ));
       }
     } catch (e) {
       if (!isSilent) {
         final msg = e is Failure ? e.message : e.toString();
         emit(TransactionsError(msg));
       }
+    }
+  }
+
+  Future<void> loadMoreTransactions() async {
+    final currentState = state;
+    if (currentState is! TransactionsLoaded ||
+        !currentState.hasMore ||
+        currentState.isLoadingMore) {
+      return;
+    }
+
+    emit(currentState.copyWith(
+      isLoadingMore: true,
+      clearLoadMoreError: true,
+    ));
+    try {
+      final nextPage = _currentPage + 1;
+      final page = await getTransactions(
+        pageNumber: nextPage,
+        pageSize: _pageSize,
+      );
+      final existingIds = currentState.transactions.map((tx) => tx.id).toSet();
+      final newTransactions = page.transactions
+          .where((tx) => existingIds.add(tx.id))
+          .toList();
+      _currentPage = nextPage;
+      emit(TransactionsLoaded(
+        [...currentState.transactions, ...newTransactions],
+        hasMore: page.hasMore && newTransactions.isNotEmpty,
+      ));
+    } catch (e) {
+      final msg = e is Failure ? e.message : e.toString();
+      emit(currentState.copyWith(
+        isLoadingMore: false,
+        loadMoreError: msg,
+      ));
     }
   }
 

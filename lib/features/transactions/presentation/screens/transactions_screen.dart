@@ -140,11 +140,22 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                         physics: const AlwaysScrollableScrollPhysics(),
                         child: SizedBox(
                           height: MediaQuery.of(context).size.height * 0.6,
-                          child: AppEmptyView(
-                            title: isArabic ? 'لا توجد نتائج بحث' : 'No results found',
-                            message: isArabic
-                                ? 'جرب البحث برقم تليفون آخر أو إعادة ضبط البحث'
-                                : 'Try searching for another phone number or name',
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              AppEmptyView(
+                                title: isArabic
+                                    ? 'لا توجد نتائج بحث'
+                                    : 'No results found',
+                                message: isArabic
+                                    ? 'جرب البحث برقم تليفون آخر أو إعادة ضبط البحث'
+                                    : 'Try searching for another phone number or name',
+                              ),
+                              if (state.hasMore ||
+                                  state.isLoadingMore ||
+                                  state.loadMoreError != null)
+                                _buildLoadMoreFooter(context, state, isArabic),
+                            ],
                           ),
                         ),
                       );
@@ -153,10 +164,41 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                     return ListView.separated(
                       physics: const AlwaysScrollableScrollPhysics(),
                       padding: const EdgeInsets.fromLTRB(16, 12, 16, 160),
-                      itemCount: filtered.length,
+                      itemCount: filtered.length +
+                          1 +
+                          (state.hasMore ||
+                                  state.isLoadingMore ||
+                                  state.loadMoreError != null
+                              ? 1
+                              : 0),
                       separatorBuilder: (context, index) => const SizedBox(height: 8),
                       itemBuilder: (context, index) {
-                        final tx = filtered[index];
+                        if (index == 0) {
+                          final loadedCount = state.hasMore
+                              ? '${state.transactions.length}+'
+                              : '${state.transactions.length}';
+                          final count = _searchQuery.isEmpty
+                              ? loadedCount
+                              : '${filtered.length} / $loadedCount';
+                          return SizedBox(
+                            height: 28,
+                            child: Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: Text(
+                                '${l10n.transactionsCount}: $count',
+                                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      color: AppColors.textSecondary,
+                                    ),
+                              ),
+                            ),
+                          );
+                        }
+
+                        if (index > filtered.length) {
+                          return _buildLoadMoreFooter(context, state, isArabic);
+                        }
+
+                        final tx = filtered[index - 1];
                         return TransactionCard(
                           transaction: tx,
                           onTap: () async {
@@ -189,6 +231,44 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildLoadMoreFooter(
+    BuildContext context,
+    TransactionsLoaded state,
+    bool isArabic,
+  ) {
+    if (state.isLoadingMore) {
+      return const Padding(
+        padding: EdgeInsets.all(16),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    if (state.loadMoreError != null) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(state.loadMoreError!),
+            TextButton(
+              onPressed: () =>
+                  context.read<TransactionsCubit>().loadMoreTransactions(),
+              child: Text(isArabic ? 'إعادة المحاولة' : 'Retry'),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Center(
+      child: TextButton.icon(
+        onPressed: () =>
+            context.read<TransactionsCubit>().loadMoreTransactions(),
+        icon: const Icon(Icons.expand_more_rounded),
+        label: Text(isArabic ? 'تحميل 50 معاملة أخرى' : 'Load 50 more'),
       ),
     );
   }

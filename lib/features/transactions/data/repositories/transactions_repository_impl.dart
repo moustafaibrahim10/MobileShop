@@ -1,5 +1,6 @@
 import '../../../../core/error/error_handler.dart';
 import '../../domain/entities/shop_transaction.dart';
+import '../../domain/entities/transactions_page.dart';
 import '../../domain/entities/transaction_type.dart';
 import '../../domain/repositories/transactions_repository.dart';
 import '../datasources/transactions_remote_data_source.dart';
@@ -14,9 +15,15 @@ class TransactionsRepositoryImpl implements TransactionsRepository {
   TransactionsRepositoryImpl(this.remoteDataSource);
 
   @override
-  Future<List<ShopTransaction>> getTransactions() async {
+  Future<TransactionsPage> getTransactions({
+    required int pageNumber,
+    required int pageSize,
+  }) async {
     try {
-      return await remoteDataSource.getTransactions();
+      return await remoteDataSource.getTransactions(
+        pageNumber: pageNumber,
+        pageSize: pageSize,
+      );
     } catch (e) {
       throw ErrorHandler.handleException(e);
     }

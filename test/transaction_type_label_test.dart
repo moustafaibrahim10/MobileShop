@@ -116,7 +116,7 @@ void main() {
         isArabic: false,
         accountsState: accountsState,
       ),
-      'Aman Bill Payment',
+      'Aman POS Bill Payment',
     );
     expect(
       localizedBillPaymentNameForTransaction(
@@ -125,7 +125,28 @@ void main() {
         isArabic: true,
         accountsState: accountsState,
       ),
-      'دفع فاتورة أمان',
+      'دفع فاتورة Aman POS',
+    );
+  });
+
+  test('uses the machine name from transaction movements as a fallback', () {
+    const transaction = ShopTransaction(
+      id: 'transaction-4',
+      type: TransactionType.fawryBill,
+      grossAmount: 100,
+      netAmount: 100,
+      createdAtUtc: '',
+      movements: [TransactionMovement(accountName: 'Aman POS 2', amount: -100)],
+    );
+
+    expect(
+      localizedBillPaymentNameForTransaction(
+        transaction: transaction,
+        l10n: english,
+        isArabic: false,
+        accountsState: AccountsInitial(),
+      ),
+      'Aman POS 2 Bill Payment',
     );
   });
 }

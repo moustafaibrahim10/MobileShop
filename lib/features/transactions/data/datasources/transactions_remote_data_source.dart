@@ -1,4 +1,5 @@
 import '../../../../core/network/api_client.dart';
+import '../../domain/entities/transactions_page.dart';
 import '../models/cancel_transaction_request_model.dart';
 import '../models/create_transaction_request_model.dart';
 import '../models/drawer_income_request_model.dart';
@@ -8,7 +9,10 @@ import '../models/transaction_model.dart';
 import '../models/wallet_transaction_model.dart';
 
 abstract class TransactionsRemoteDataSource {
-  Future<List<TransactionModel>> getTransactions();
+  Future<TransactionsPage> getTransactions({
+    required int pageNumber,
+    required int pageSize,
+  });
   Future<TransactionModel> getTransactionById(String transactionId);
   Future<TransactionModel> createTransaction(CreateTransactionRequestModel request);
   Future<TransactionModel> createFawryCashOut(FawryCashOutRequestModel request);
@@ -25,26 +29,78 @@ class TransactionsRemoteDataSourceImpl implements TransactionsRemoteDataSource {
   TransactionsRemoteDataSourceImpl(this.apiService, this.walletApiService);
 
   @override
-  Future<List<TransactionModel>> getTransactions() async {
-    final response = await apiService.getTransactions();
-    List<dynamic> items = [];
-    if (response is List) {
-      items = response;
-    } else if (response is Map<String, dynamic>) {
-      items = (response['items'] ?? response['data'] ?? response['transactions']) as List<dynamic>? ?? [];
+  Future<TransactionsPage> getTransactions({
+    required int pageNumber,
+    required int pageSize,
+  }) async {
+    final response = await apiService.getTransactions(
+      pageNumber: pageNumber,
+      pageSize: pageSize,
+    );
+    final page = _transactionPageFromResponse(response, pageNumber, pageSize);
+    final transactions = <TransactionModel>[];
+    for (final item in page.items) {
+      if (item is! Map<String, dynamic>) {
+        throw const FormatException(
+          'Transaction response contains an invalid item',
+        );
+      }
+
+      transactions.add(TransactionModel.fromJson(item));
     }
 
-    final List<TransactionModel> result = [];
-    for (final item in items) {
-      if (item is Map<String, dynamic>) {
-        try {
-          result.add(TransactionModel.fromJson(item));
-        } catch (e) {
-          // Log or ignore individual item parsing failure
-        }
-      }
+    return TransactionsPage(
+      transactions: transactions,
+      hasMore: page.hasMore,
+    );
+  }
+
+  _TransactionPage _transactionPageFromResponse(
+    dynamic response,
+    int pageNumber,
+    int pageSize,
+  ) {
+    if (response is List) {
+      return _TransactionPage(
+        items: response,
+        hasMore: response.length >= pageSize,
+      );
     }
-    return result;
+    if (response is! Map<String, dynamic>) {
+      throw const FormatException('Transaction response has an invalid format');
+    }
+
+    final nestedData = response['data'];
+    final data = nestedData is Map<String, dynamic> ? nestedData : response;
+    final rawItems =
+        data['items'] ??
+        data['transactions'] ??
+        (nestedData is List ? nestedData : null);
+    if (rawItems is! List) {
+      throw const FormatException(
+        'Transaction response does not contain a transaction list',
+      );
+    }
+
+    final totalPagesValue =
+        response['totalPages'] ??
+        response['pageCount'] ??
+        data['totalPages'] ??
+        data['pageCount'];
+    final totalPages = totalPagesValue is num
+        ? totalPagesValue.toInt()
+        : int.tryParse(totalPagesValue?.toString() ?? '');
+    final hasMoreValue =
+        response['hasMore'] ??
+        response['hasNextPage'] ??
+        data['hasMore'] ??
+        data['hasNextPage'];
+    final hasMore = hasMoreValue is bool
+        ? hasMoreValue
+        : totalPages != null
+        ? pageNumber < totalPages
+        : rawItems.length >= pageSize;
+    return _TransactionPage(items: rawItems, hasMore: hasMore);
   }
 
   @override
@@ -84,4 +140,11 @@ class TransactionsRemoteDataSourceImpl implements TransactionsRemoteDataSource {
   Future<List<WalletTransactionModel>> searchWalletTransactions(String searchTerm) async {
     return await walletApiService.searchWalletTransactions(searchTerm);
   }
+}
+
+class _TransactionPage {
+  final List<dynamic> items;
+  final bool hasMore;
+
+  const _TransactionPage({required this.items, required this.hasMore});
 }
